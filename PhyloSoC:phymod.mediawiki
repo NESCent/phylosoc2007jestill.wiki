@@ -6,7 +6,7 @@ This documentation refers to phymod.pl version 1.0.
 
 ==SYNOPSIS==
 
-<code>
+<pre>
   Usage: phymod.pl
 
     REQUIRED ARGUMENTS:
@@ -28,7 +28,7 @@ This documentation refers to phymod.pl version 1.0.
         --usage      # Show program usage
         --help       # Print short help message
         --man        # Open full program manual
-</code>
+</pre>
 ==DESCRIPTION==
 Modify trees in a PhyloDB database. Since the current version of the program requires that node IDs be passed, the names of the trees do not need to be passed to the program. The down side is that you must know the unique ID for the name used by the database. These can be obtained by running the phyexport command with the ____ option. This will produce a tree with nodes labeled by the name given in the original tree, as well as the node ids used in the database.
 
@@ -62,9 +62,9 @@ This user must have permission to add data to tables.
 
 The following command would remove the branch rooted at node 25 from the tree named cornus.
 
-<code>
+<pre>
     phymod.pl -t cornus -x 25
-</code>
+</pre>
 
 ==DIAGNOSTICS==
 Add diagnostics information here.
@@ -78,11 +78,11 @@ Many of the options passed at the command line can be set as options in the user
 
 For example in the bash shell this would be done be editing your .bashrc file to contain:
 
-<code>
+<pre>
     export DBI_USER=yourname
     export DBI_PASS=yourpassword
     export DBI_DSN='DBI:mysql:database=biosql;host-localhost'
-</code>
+</pre>
 
 ==DEPENDENCIES==
 The phyinit program is dependent on the following PERL modules:
