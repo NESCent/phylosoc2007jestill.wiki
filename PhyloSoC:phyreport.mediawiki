@@ -6,7 +6,7 @@ This documentation refers to phyreport version 1.0.
 
 ==SYNOPSIS==
 
-<code>
+<pre>
   Usage: phyreport.pl -o PhyloDbReport.txt
 
     REQUIRED ARGUMENTS:
@@ -30,7 +30,7 @@ This documentation refers to phyreport version 1.0.
         --usage       # Show program usage
         --help        # Print short help message
         --man         # Open full program manual
-</code>
+</pre>
 ==DESCRIPTION==
 Generate a summary report for a tree or the entire PhyloDB database.
 
@@ -67,23 +67,23 @@ An alternative to passing the full dsn at the command line is to provide the com
 
 The following commands would generate a report for the entire biosql database. The results would be saved to BiosqlReprot.txt.
 
-<code>
+<pre>
     phyreport.pl -d 'DBI:mysql:database=biosql;host=localhost'
                  -u name -p password -o BiosqlReport.txt
-</code>
+</pre>
 If the dsn, user name and password are defined as environmental variables then the following command would yield the same result.
 
-<code>
+<pre>
     phyreport.pl -o BiosqlReport.txt
-</code>
+</pre>
 '''Generate report for a single tree'''
 
 The following would generate a report for the tree named cats in the database named biosql. The results would be saved to the text file CatsReport.txt
 
-<code>
+<pre>
     phyreport.pl -d 'DBI:mysql:database=biosql;host=localhost'
                  -u name -p password -t cats -o CatsReport.txt 
-</code>
+</pre>
 ==DIAGNOSTICS==
 The error messages below are followed by descriptions of the error and possible solutions.
 
@@ -96,11 +96,11 @@ Many of the options passed at the command line can be set as options in the user
 
 For example in the bash shell this would be done be editing your .bashrc file to contain:
 
-<code>
+<pre>
     export DBI_USER=yourname
     export DBI_PASS=yourpassword
     export DBI_DSN='DBI:mysql:database=biosql;host-localhost'
-</code>
+</pre>
 ==DEPENDENCIES==
 The phyimport.pl program is dependent on the following PERL modules:
 
