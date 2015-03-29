@@ -6,7 +6,7 @@ This documentation refers to phyinit version 1.0.
 
 ==SYNOPSIS==
 
-<code>
+<pre>
   USAGE: phyinit.pl -d 'DBI:mysql:database=biosql;host=localhost' 
                     -u UserName -p dbPass
 
@@ -27,7 +27,7 @@ This documentation refers to phyinit version 1.0.
         --usage      # Show program usage
         --help       # Show a short help message
         --man        # Show full program manual
-</code>
+</pre>
 ==DESCRIPTION==
 Initialize the PhyloDB table in a BioSQL database. All required tables and foreign keys will be created. The user will be warned before any existing data is deleted. This will initially only work with MySQL, but other databases drivers will later be made available with the driver argument.
 
@@ -63,16 +63,16 @@ An alternative to passing the full dsn at the command line is to provide the com
 
 Example initializing a database using the --dsn argument. You will be prompted for the user password when one is not provided at the command line. You would of course replace name with your user name.
 
-<code>
+<pre>
     phyinit.pl -u name --dsn 'DBI:mysql:database=biosql;host=localhost'
-</code>
+</pre>
 '''Command line alternative to --dsn'''
 
 Creating the same database as above using the dsn components passed at the comand line.
 
-<code>
+<pre>
     phyinit.pl -u name --host localhost --dbname biosql --driver mysql
-</code>
+</pre>
 
 ==DIAGNOSTICS==
 The known error messages below are followed by possible descriptions of the error and possible solutions:
@@ -89,11 +89,11 @@ Many of the options passed at the command line can be set as options in the user
 
 For example in the bash shell this would be done be editing your .bashrc file to contain:
 
-<code>
+<pre>
     export DBI_USER=yourname
     export DBI_PASS=yourpassword
     export DBI_DSN='DBI:mysql:database=biosql;host-localhost'
-</code>
+</pre>
 When these are present in the environment, you can initialize a database with the above variables by simply typing phyinit.pl at the command line.
 
 ==DEPENDENCIES==
