@@ -6,7 +6,7 @@ This documentation refers to phyimport version 1.0.
 
 ==SYNOPSIS==
 
-<code>
+<pre>
   USAGE: phyimport.pl -d 'DBI:mysql:database=biosql;host=localhost' 
                       -u UserName -p dbPass -i InFilePath -f InFileFormat 
 
@@ -29,7 +29,7 @@ This documentation refers to phyimport version 1.0.
         --usage      # Show program usage
         --help       # Print short help message
         --man        # Open full program manual
-</code>
+</pre>
 ==DESCRIPTION==
 Import tree files files from text common text files into the PhyloDB.
 
@@ -67,11 +67,11 @@ An alternative to passing the full dsn at the command line is to provide the com
 
 The following example would import the tree stored as MyTree.nex with the name BigTree.
 
-<code>
+<pre>
     phyimport -d 'DBI:mysql:database=biosql;host=localhost'
               -u name -p password -t BigTree -i MyTree.nex
               -f nex
-</code>
+</pre>
 ==DIAGNOSTICS==
 The error messages below are followed by descriptions of the error and possible solutions.
 
@@ -84,11 +84,11 @@ Many of the options passed at the command line can be set as options in the user
 
 For example in the bash shell this would be done be editing your .bashrc file to contain:
 
-<code>
+<pre>
     export DBI_USER=yourname
     export DBI_PASS=yourpassword
     export DBI_DSN='DBI:mysql:database=biosql;host-localhost'
-</code>
+</pre>
 When these are present in the environment, you can initialize a database with the above variables by simply typing phyinit.pl at the command line.
 
 ==DEPENDENCIES==
