@@ -6,7 +6,7 @@ This documentation refers to phyexport version 1.0.
 
 ==SYNOPSIS==
 
-<code>
+<pre>
   USAGE: phyexport.pl
 
     REQUIRED ARGUMENTS:
@@ -27,7 +27,7 @@ This documentation refers to phyexport version 1.0.
         --help        # Print this help message
         --quiet       # Run the program in quiet mode.
         --db-node-id  # Preserve DB node names in export
-</code>
+</pre>
 ==DESCRIPTION==
 Export a tree stored in a PhyloDB database to a specified output format. Currently nexus, newick, lintree and New Hampshire Extended formats are supported. However; only the basic tree is currently supported. Branch data are not exported.
 
@@ -71,29 +71,29 @@ lintree (<tt>-f lintree</tt>) -http://www.bioperl.org/wiki/Lintree_tree_format
 The following example would export the single tree named Cornus in the biosql database to the nexus formatted outfile cornus.nex.
 
 
-<code>
+<pre>
     phyexport.pl -d 'DBI:mysql:database=biosql;host=localhost'
                  -u UserName -p password -t cornus -o cornus.nex
                  -f nex
-</code>
+</pre>
 If you have identified the dsn, username, and password in your environment this is simplified to.
 
 
-<code>
+<pre>
     phyexport.pl -t cornus -o cornus.nex -f nex
-</code>
+</pre>
 Exporting the same tree in newick format would be
 
 
-<code>
+<pre>
     phyexport.pl -t cornus -o cornus.newick -f new
-</code>
+</pre>
 Exporting in the New Hampshire extended foramt
 
 
-<code>
+<pre>
     phyexport.pl -t cornus -o cornus.nhx -f nhx
-</code>
+</pre>
 ==DIAGNOSTICS==
 The known error messages below are followed by possible descriptions of the error and possible solutions.
 
@@ -107,11 +107,11 @@ Many of the options passed at the command line can be set as options in the user
 For example in the bash shell this would be done be editing your .bashrc file to contain:
 
 
-<code>
+<pre>
     export DBI_USER=yourname
     export DBI_PASS=yourpassword
     export DBI_DSN='DBI:mysql:database=biosql;host-localhost'
-</code>
+</pre>
 ==DEPENDENCIES==
 The phyinit program is dependent on the following PERL modules:
 
