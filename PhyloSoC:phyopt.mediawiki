@@ -6,7 +6,7 @@ This documentation refers to phyopt.pl version 1.0.
 
 ==SYNOPSIS==
 
-<code>
+<pre>
   USAGE: phyopt.pl -d 'DBI:mysql:database=biosql;host=localhost' 
                    -u UserName -p dbPass -t MyTree
 
@@ -30,7 +30,7 @@ This documentation refers to phyopt.pl version 1.0.
         --usage      # Show program usage
         --help       # Print short help message
         --man        # Open full program manual
-</code>
+</pre>
 ==DESCRIPTION==
 The phyopt program will optimize trees in a PhyloDB database by computing transitive closure paths as well as the left and right index values for the nested set indexes.
 
@@ -63,24 +63,24 @@ An alternative to passing the full dsn at the command line is to provide the com
 
 The following command options would optimize the tree named MyTree in the biosql database.
 
-<code>
+<pre>
     phyopt.pl -d 'DBI:mysql:database=biosql;host=localhost'
               -u name -p password -t MyTree
-</code>
+</pre>
 '''Optimize entire database'''
 
 The following commmand options would optimize all of the individual trees in the database named Angio.
 
-<code>
+<pre>
     phyopt.pl -d 'DBI:mysql:database=Angio;host=localhost'
               -u name -p password
-</code>
+</pre>
 This could also be done by passing the individual components for connecting to the database.
 
-<code>
+<pre>
     phyopt.pl --driver mysql --database Angio --host localhost
               -u name -p password
-</code>
+</pre>
 
 ==DIAGNOSTICS==
 The error messages below are followed by descriptions of the error and possible solutions.
@@ -94,11 +94,11 @@ Many of the options passed at the command line can be set as options in the user
 
 For example in the bash shell this would be done be editing your .bashrc file to contain:
 
-<code>
+<pre>
     export DBI_USER=yourname
     export DBI_PASS=yourpassword
     export DBI_DSN='DBI:mysql:database=biosql;host-localhost'
-</code>
+</pre>
 
 ==DEPENDENCIES==
 The phyimport.pl program is dependent on the following Perl modules:
