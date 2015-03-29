@@ -1,0 +1,326 @@
+This project is part of the [[Phyloinformatics_Summer_of_Code_2007 | 2007 Phyloinformatics Summer of Code]] which is part of the [http://code.google.com/soc/ Google Summer of Code] project. This web page will serve as the central resource for information relation to the project "'''A Perl-based Command Line Interface to a Topological Query Application for BioSQL in Support of High Throughput Classification and Analysis of LTR Retrotransposons in Plant Genomes'''" that is being developed by [http://jestill.myweb.uga.edu Jamie Estill].
+
+Jamie will use PERL to create a set of command line programs for topological queries in BioSQL. The goal of this project is to create an interface that is suitable for high throughput creation and modification of SQL based phylogenies. I will use this interface to further my research on the classification of plant LTR retrotransposons.
+
+== News ==
+* Finally loaded the scripts to biosql-schema/scripts --[[User:Jestill|Jestill]] 16:23, 23 October 2007 (EDT)
+* [http://phylosoc2007jestill.googlecode.com/svn/trunk/scripts/PhyInit.pl PhyInit] now available from  the project source code repository--[[User:Jestill|Jestill]] 14:57, 1 June 2007 (EDT)
+* Started a [http://phylosoc2007jestill.blogspot.com/ Project Blog] -- 23 April 2007 (EDT)
+* This page started -- 19 April 2007 (EDT)
+
+== Project Overview ==
+
+I will be coding in PERL and will be using MySQL as the development RDBMS. I will use standard PERL and BioPERL modules when available. These modules include: Bio::TreeIO, DBI, and Getopt::Std. The [ftp://www.treebase.org/pub/treebase/M478 Felidae] tree available from [http://www.treebase.org/ TreeBASE] will be used as the test phylogeny dataset for the duration of the project. This test tree is of moderate size, has some named parent nodes, and includes one small comb. Phylogenies of LTR Retrotransposons will be created and stored in the database framework throughout the development process. These phylogenies will be quite large and will use individual occurrences of LTR retrotransposons as the OTUs. Development will assume a single phylogeny per database. The variables for database name, user name, user password, and host will have default values.
+
+'''Student Homepage:''' [http://jestill.myweb.uga.edu/ James Estill]
+
+'''Mentor(s):''' Hilmar Lapp (primary), Weigang Qiu, Bill Piel, Mike Muratet (secondary)
+
+'''Project Blog:''' [http://phylosoc2007jestill.blogspot.com/ phylosoc2007jestill.blogspot.com]
+
+'''Source code:''' [http://code.google.com/p/phylosoc2007jestill/ code.google.com/p/phylosoc2007jestill]
+
+== System Requirements  ==
+
+I will be adding to the system requirements as the project develops. 
+
+*[http://www.perl.com/download.csp Perl]
+*[http://dbi.perl.org/ PERL DBI]
+*[http://www.bioperl.org/wiki/Main_Page BioPerl]<br>The following modules are used:
+**Bio::Tree:TreeI
+*Database:
+**[http://www.mysql.com/ MySQL] - 4.1 or newer<br>''Currently I am developing this only on MySQL. Nested SQL requires version 4.1 or better. I will be actively trying to make this compatible with the oldest version of MySQL possible.''
+
+Additional useful applications:
+*[http://taxonomy.zoology.gla.ac.uk/rod/treeview.html TreeView]
+
+== '''phyinit''' - ''Initialize a database'' ==
+
+Create PhyloDB tables and foreign keys.
+
+=== Synopsis ===
+<code>
+  USAGE: phyinit.pl -d 'DBI:mysql:database=biosql;host=localhost' 
+                    -u UserName -p dbPass
+
+      REQUIRED ARGUMENTS:
+        --dsn        # The DSN string for the DB connection
+        --dbuser     # User name to connect with
+        --dbpass     # User password to connect with
+      ALTERNATIVE TO --dsn:
+        --driver     # DB Driver "mysql", "Pg", "Oracle" 
+        --dbname     # Name of database to use
+        --host       # Host to connect with (ie. localhost)
+      ADDITIONAL OPTIONS:
+        --sqldir     # SQL Dir that contains the SQL to create tables
+        --quiet      # Run the program in quiet mode.
+        --verbose    # Run the program with maximum output
+      ADDITIONAL INFORMATION:
+        --version    # Show the program version     
+        --usage      # Show program usage
+        --help       # Show a short help message
+        --man        # Show full program manual
+</code>
+
+=== Full Documentation ===
+
+Full documentation is available at [[PhyloSoC:phyinit]]
+
+=== Source ===
+*[http://phylosoc2007jestill.googlecode.com/svn/trunk/scripts/phyinit.pl phyinit.pl] - ''PERL code to initialize the phylo tables in a database''
+*[http://phylosoc2007jestill.googlecode.com/svn/trunk/sql/biosql-phylodb-mysql.sql biosql-phylodb-mysql.sql] - ''MySQL schema for representing trees or networks''
+
+=== Relevant existing code ===
+*[http://cvs.open-bio.org/cgi-bin/viewcvs/viewcvs.cgi/biosql-schema/scripts/create_mysql_db.pl?cvsroot=biosql create_mysql_db.pl]
+*[http://cvs.open-bio.org/cgi-bin/viewcvs/viewcvs.cgi/biosql-schema/sql/biosqldb-mysql.sql?cvsroot=biosql biosqldb-mysql.sql]
+*[http://cvs.open-bio.org/cgi-bin/viewcvs/viewcvs.cgi/biosql-schema/sql/biosqldb-pg.sql?cvsroot=biosql biosqldb-pg.sql]
+*[http://cvs.open-bio.org/cgi-bin/viewcvs/viewcvs.cgi/biosql-schema/sql/biosqldb-hsqldb.sql?cvsroot=biosql biosqldb-hsqldb.sql]
+*[http://cvs.open-bio.org/cgi-bin/viewcvs/viewcvs.cgi/biosql-schema/sql/biosql-phylodb-pg.sql?cvsroot=biosql biosql-phylodb-pg.sql]
+*[http://cvs.open-bio.org/cgi-bin/viewcvs/viewcvs.cgi/biosql-schema/sql/drop-tables.sql?cvsroot=biosql drop-tables.sql]
+
+== '''phyimport''' - ''Import trees into PhyloDB'' ==
+
+This will initially support only a few "standard" formats and make use of the Bio::TreeIO module in BioPERL. It can therefore be extended by the open source community to include additional file formats as needed. The file formats supported initially will be the NEXUS and Newick formats. 
+
+=== Synopsis ===
+
+<code>
+  USAGE: phyimport.pl -d 'DBI:mysql:database=biosql;host=localhost' 
+                      -u UserName -p dbPass -i InFilePath -f InFileFormat 
+
+    REQUIRED ARGUMENTS:
+        --dsn        # The DSN string for the DB connection
+        --dbuser     # User name to connect with
+        --dbpass     # User password to connect with
+        --infile     # Full path to the tree file to import to the db
+        --format     # "newick", "nexus" (default "newick")
+    ALTERNATIVE TO --dsn:
+        --driver     # DB Driver "mysql", "Pg", "Oracle" 
+        --dbname     # Name of database to use
+        --host       # Host to connect with (ie. localhost)
+    ADDITIONAL OPTIONS:
+        --tree       # Tree name to use
+        --quiet      # Run the program in quiet mode.
+        --verbose    # Run the program in verbose mode.
+    ADDITIONAL INFORMATION:
+        --version    # Show the program version     
+        --usage      # Show program usage
+        --help       # Print short help message
+        --man        # Open full program manual
+</code>
+
+=== Full Documentation ===
+Full documentation is available at [[PhyloSoC:phyimport]]
+
+=== Source ===
+[http://phylosoc2007jestill.googlecode.com/svn/trunk/scripts/phyimport.pl phyimport.pl] - ''Perl code to import trees into database. 
+''
+
+=== Test Input Files ===
+*[http://phylosoc2007jestill.googlecode.com/svn/trunk/trees/randtree_26.tre randtree_26.tre]<br>'' A randomly generated newick format tree. This was generated using the [http://phylosoc2007jestill.googlecode.com/svn/trunk/scripts/RandTree.pl RandTree.pl] script''
+*[http://phylosoc2007jestill.googlecode.com/svn/trunk/trees/nhx_example_unique.nhx nhx_example_unique.nhx]<br>''Modified from example nhx file at [http://www.psc.edu/general/software/packages/atv/atv_documentation.html#nhx the atv documentation page]. This file modified to have unique leaf node names.''
+*[http://phylosoc2007jestill.googlecode.com/svn/trunk/trees/nhx_example.nhx nhx_example.nhx]<br>''Example nhx format file from [http://www.psc.edu/general/software/packages/atv/atv_documentation.html#nhx the atv documentation page]. This file currently breaks PhyImport due to unique name constraints in the database.''
+*[http://phylosoc2007jestill.googlecode.com/svn/trunk/trees/cats.nex cats.nex]<br>''Example tree in NEXUS format. This is a real data tree downloaded from Treebase.''
+
+=== Relevant existing code ===
+*[http://cvs.open-bio.org/cgi-bin/viewcvs/viewcvs.cgi/biosql-schema/scripts/parseTreesPG.pl?cvsroot=biosql parseTreesPG.pl] -''uses an internal method to parse NEXUS files''
+*[http://code.open-bio.org/cgi-bin/viewcvs/viewcvs.cgi/bioperl-live/Bio/TreeIO.pm Bio::TreeIO] -''creates  [http://doc.bioperl.org/releases/bioperl-1.4/Bio/Tree/TreeI.html Bio::Tree::TreeI] objects''
+*[http://search.cpan.org/~tjhladish/Bio-NEXUS-0.67/lib/Bio/NEXUS.pm Bio::NEXUS]-''an object-oriented API to the NEXUS file format ''
+*[http://search.cpan.org/dist/Bio-Phylo/lib/Bio/Phylo/Adaptor/Bioperl/Tree.pm Bio::Phylo::Adaptor::Bioperl::Tree] ''Provides a bioperl compatible interface to [http://search.cpan.org/~rvosa/Bio-Phylo/ Bio::Phylo] tree objects''
+*Newick Format
+**[http://evolution.genetics.washington.edu/phylip/newick_doc.html Newick format description]
+**Newick Example: [http://rdp8.cme.msu.edu/download/SSU_rRNA/trees/SSU_Euk_rep.newick SSU_Euk_rep.newick] <br>''phylogenetic tree data file for the set of 140 representative eukaryotic sequences with full sequence descriptions in newick format''
+
+== '''phyexport''' - ''Export PhyloDB trees'' ==
+This will initially support whole tree export in the formats given below. This will later be extended to export a single tree resulting from a query of the tree. This subset function will make use of the precomputed nested sets and transitive closure. This export will create trees that are able to be viewed in [http://taxonomy.zoology.gla.ac.uk/rod/treeview.html TreeView] for visual inspection of branch IDs.
+
+===Synopsis===
+
+<code>
+  USAGE: phyexport.pl
+
+    REQUIRED ARGUMENTS:
+        --dsn         # The DSN string the database to connect to
+                      # Must conform to:
+                      # 'DBI:mysql:database=biosql;host=localhost' 
+        --dbuser      # User name to connect with
+        --dbpass      # Password to connect with
+        --outfile     # Full path to output file that will be created.
+    ALTERNATIVE TO --dsn:
+        --driver      # DB Driver "mysql", "Pg" "Oracle" 
+        --dbname      # Name of database to use
+        --host        # Host to connect with (ie. localhost)
+    ADDITIONAL OPTIONS:
+        --format      # "newick", "nexus" (default "newick")
+        --tree        # Name of the tree to export
+        --parent-node # Node to serve as root for a subtree export
+        --help        # Print this help message
+        --quiet       # Run the program in quiet mode.
+        --db-node-id  # Preserve DB node names in export
+</code>
+
+=== Full Documentation ===
+Full documentation is available at [[PhyloSoC:phyexport]]
+
+=== Source ===
+[http://phylosoc2007jestill.googlecode.com/svn/trunk/scripts/phyexport.pl phyexport.pl] - ''In progress''
+
+=== Relevant existing code ===
+*[http://cvs.open-bio.org/cgi-bin/viewcvs/viewcvs.cgi/biosql-schema/scripts/print-trees.pl print-trees.pl] 
+*[http://code.open-bio.org/cgi-bin/viewcvs/viewcvs.cgi/bioperl-live/Bio/TreeIO.pm Bio::TreeIO] -''creates  [http://doc.bioperl.org/releases/bioperl-1.4/Bio/Tree/TreeI.html Bio::Tree::TreeI] objects''
+*[http://search.cpan.org/dist/Bio-Phylo/lib/Bio/Phylo/Forest/Node.pm Bio::Phylo::Forest::Node]
+
+== '''phyopt''' - ''Compute optimization values'' ==
+The phyopt program will optimize trees in a PhyloDB database by computing transitive closure paths as well as the left and right index values for the nested set indexes.
+
+=== Synopsis ===
+<code>
+  USAGE: phyopt.pl -d 'DBI:mysql:database=biosql;host=localhost' 
+                   -u UserName -p dbPass -t MyTree
+
+    REQUIRED ARGUMENTS:
+        --dsn        # The DSN string the database to connect to
+                     # Must conform to:
+                     # 'DBI:mysql:database=biosql;host=localhost' 
+        --dbuser     # User name to connect with
+        --dbpass     # Password to connect with
+    ALTERNATIVE TO --dsn:
+        --driver     # "mysql", "Pg", "Oracle" (default "mysql")
+        --dbname     # Name of database to use
+        --host       # optional: host to connect with
+    ADDITIONAL OPTIONS:
+        --tree       # Name of the tree to optimize.
+                     # Otherwise the entire db is optimized.
+        --quiet      # Run the program in quiet mode.
+        --verbose    # Run the program in verbose mode.
+    ADDITIONAL INFORMATION:
+        --version    # Show the program version     
+        --usage      # Show program usage
+        --help       # Print short help message
+        --man        # Open full program manual
+</code>
+
+=== Full Documentation ===
+
+Full documentation is available at [[PhyloSoC:phyopt]]
+
+=== Source ===
+[http://phylosoc2007jestill.googlecode.com/svn/trunk/scripts/phyopt.pl phyopt.pl]
+
+===Relevant existing code:=== 
+*[http://cvs.open-bio.org/cgi-bin/viewcvs/viewcvs.cgi/biosql-schema/scripts/tree-precompute.pl?cvsroot=biosql tree-precompute.pl]
+*[http://cvs.open-bio.org/cgi-bin/viewcvs/viewcvs.cgi/biosql-schema/sql/phylodb-topo-queries.sql  phylodb-topo-queries.pl]
+
+== '''phyreport''' - ''Print report of information for a tree'' ==
+Return a standard set of information for a given tree or for the entire database. This will return a standard set of information including (1) number of leaf nodes, (2) node IDs and names of terminal taxa etc.  The output will be printed to an output file path.
+
+=== Synopsis ===
+
+<code>
+  Usage: phyreport.pl -o PhyloDbReport.txt
+
+    REQUIRED ARGUMENTS:
+        --dsn         # The DSN string the database to connect to
+                      # Must conform to:
+                      # 'DBI:mysql:database=biosql;host=localhost' 
+        --dbuser      # User name to connect with
+        --dbpass      # Password to connect with
+        --outfile     # Full path to output file that will be created.
+    ALTERNATIVE TO --dsn:
+        --driver      # DB Driver "mysql", "Pg", "Oracle" 
+        --dbname      # Name of database to use
+        --host        # Host to connect with (ie. localhost)
+    ADDITIONAL OPTIONS:
+        --tree        # Name of the tree to report on
+                      # Otherwise generate report for all trees
+        --quiet       # Run the program in quiet mode.
+        --verbose     # Run the program in verbose mode.
+    ADDITIONAL INFORMATION:
+        --version     # Show the program version     
+        --usage       # Show program usage
+        --help        # Print short help message
+        --man         # Open full program manual
+</code>
+
+=== Full Documentation ===
+Full documentation is available at [[PhyloSoC:phyreport]]
+
+=== Source ===
+[http://phylosoc2007jestill.googlecode.com/svn/trunk/scripts/phyreport.pl phyreport.pl]
+
+=== Relevant existing code ===
+[http://cvs.open-bio.org/cgi-bin/viewcvs/viewcvs.cgi/biosql-schema/scripts/print-trees.pl?cvsroot=biosql print-trees.pl]
+
+== '''phymod''' - ''Modify PhyloDB trees'' ==
+Modify an existing phylogeny in the database. This will use -x, -c, and -v as command line arguments to indicate remove branch(cut), move branch(copy), add branch(paste). The add branch function will at first assume that the user is attempting to add an additional tree from an external file source to an existing database. Future development will allow for cut or copy and paste from one tree in the database to another tree. The program will assume that the user knows the ID of the branch which will be removed or added to. All precomputed fields will be set to null following changes in tree topology. By default, this will attempt to warn the user before doing something stupid, however these warnings can be turned off with the quiet flag.
+
+'''DELETE:'''<br>
+To request a delete query, simply specify a node to cut without providing another node to paste to. This will delete the target node and all child nodes. The node attributes, edges, and edge attributes will also be deleted from the database:
+<pre>
+PhyMod -d dbName -u dbUserName -x RemoveNodeID[-h dbHost]
+</pre>
+
+'''COPY AND PASTE:'''<br>
+Copy node from a source tree and place in the destination tree. If the destination tree name does not exist, a new tree will be created. Note: the source tree name is not required if the node id is passed since the node id is unique in the database.
+<pre>
+PhyMod -d dbName -u dbUserName -c SourceNodeID -v DestinationBrachID -t DestinationTreeName[-h dbHost]
+</pre>
+
+'''CUT AND PASTE:'''<br>
+Cut node from from the source tree and place in the destination tree. If the destination tree name does not exist, a new tree will be created. The data from the source tree will be deleted.
+<pre>
+PhyMod -d dbName -u dbUserName -x CutNodeID -v DestNodeID [-h dbHost]
+</pre>
+
+=== Synopsis ===
+
+<code>
+  Usage: phymod.pl
+
+    REQUIRED ARGUMENTS:
+        --dsn        # The DSN string for the DB connection
+        --dbuser     # User name to connect with
+        --dbpass     # User password to connect with
+        --infile     # Full path to the tree file to import to the db
+        --format     # "newick", "nexus" (default "newick")
+    ALTERNATIVE TO --dsn:
+        --driver     # DB Driver "mysql", "Pg", "Oracle" 
+        --dbname     # Name of database to use
+        --host       # Host to connect with (ie. localhost)
+    ADDITIONAL OPTIONS:
+        --tree       # Tree name to use
+        --quiet      # Run the program in quiet mode.
+        --verbose    # Run the program in verbose mode.
+    ADDITIONAL INFORMATION:
+        --version    # Show the program version     
+        --usage      # Show program usage
+        --help       # Print short help message
+        --man        # Open full program manual
+</code>
+
+=== Full Documentation ===
+Full documentation is available at: [[PhyloSoC:phymod]]
+
+=== Source ===
+[http://phylosoc2007jestill.googlecode.com/svn/trunk/scripts/phymod.pl phymod.pl] - ''In progress''
+
+[http://phylosoc2007jestill.googlecode.com/svn/trunk/scripts/phymodwork.sql phymodwork.sql] - ''In progress''
+
+
+===Relevant existing code=== 
+*[http://cvs.open-bio.org/cgi-bin/viewcvs/viewcvs.cgi/biosql-schema/scripts/tree-precompute.pl?cvsroot=biosql tree-precompute.pl]
+*[http://cvs.open-bio.org/cgi-bin/viewcvs/viewcvs.cgi/biosql-schema/sql/phylodb-topo-queries.sql  phylodb-topo-queries.pl]
+
+== References ==
+The following references are relevant to the goals of this project. :
+
+*[http://www.biosql.org/wiki/Main_Page BioSQL wiki]
+*[http://bio.perl.org/wiki/HOWTO:Trees BioPERL HOWTO:Trees]
+*J. Celko. 2004. [http://www.amazon.com/Hierarchies-Smarties-Kaufmann-Management-Systems/dp/1558609202/ref=pd_bbs_sr_2/102-9768676-4177732?ie=UTF8&s=books&qid=1177091609&sr=8-2 Joe Celko's Trees and Hierarchies in SQL for Smarties.]
+*G. Dong, L. Libkin, J. Su, L. Wong. 1999. [http://citeseer.ist.psu.edu/dong99maintaining.html "Maintaining Transitive Closure of Graphs in SQL".] Int. Journal of Information Technology
+*L. Nakhleh, D. Miranker, F. Barbancon, W. H. Piel, M. Donoghue. 2003.  [http://www.treebase.org/~piel/pdfs/bibe2003.pdf "Requirements of Phylogenetic Databases".] Proceedings of the 3rd IEEE Symposium on Bioinformatics and Bioengineering.
+*R.D.M. Page. 2004. [http://taxonomy.zoology.gla.ac.uk/rod/pubs.html#2004 "Phyloinformatics: Towards a Phylogenetic Database."] p 219-241 in Data Mining in Bioinformatics. Wang et al eds. Springer Berlin Heidelberg.
+*R.D.M. Page. 2005. [http://taxonomy.zoology.gla.ac.uk/publications/tech-reports/Edinburgh.pdf "Towards a Taxonomically Intelligent Phylogenetic Database"]. Technical Reports in Taxonomy 04-01. Paper presented at Database Issues in Biological Databases, Edinburgh, Jan. 8-9, 2005.
+*R.D.M. Page. 2007. [http://www.biomedcentral.com/1471-2105/8/158/abstract "TBMap: A taxonomic perspective on the phylogenetic database TreeBASE"] BMC Bioinformatics. 8:158. Additonal Info: [http://linnaeus.zoology.gla.ac.uk/~rpage/tbmap/ TBMAp Website]
+
+I would appreciate any input for further references --[[User:Jestill|Jestill]] 12:19, 19 April 2007 (EDT)
