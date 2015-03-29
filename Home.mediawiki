@@ -39,7 +39,7 @@ Additional useful applications:
 Create PhyloDB tables and foreign keys.
 
 === Synopsis ===
-<code>
+<pre>
   USAGE: phyinit.pl -d 'DBI:mysql:database=biosql;host=localhost' 
                     -u UserName -p dbPass
 
@@ -60,7 +60,7 @@ Create PhyloDB tables and foreign keys.
         --usage      # Show program usage
         --help       # Show a short help message
         --man        # Show full program manual
-</code>
+</pre>
 
 === Full Documentation ===
 
@@ -84,7 +84,7 @@ This will initially support only a few "standard" formats and make use of the Bi
 
 === Synopsis ===
 
-<code>
+<pre>
   USAGE: phyimport.pl -d 'DBI:mysql:database=biosql;host=localhost' 
                       -u UserName -p dbPass -i InFilePath -f InFileFormat 
 
@@ -107,7 +107,7 @@ This will initially support only a few "standard" formats and make use of the Bi
         --usage      # Show program usage
         --help       # Print short help message
         --man        # Open full program manual
-</code>
+</pre>
 
 === Full Documentation ===
 Full documentation is available at [[PhyloSoC:phyimport]]
@@ -136,7 +136,7 @@ This will initially support whole tree export in the formats given below. This w
 
 ===Synopsis===
 
-<code>
+<pre>
   USAGE: phyexport.pl
 
     REQUIRED ARGUMENTS:
@@ -157,7 +157,7 @@ This will initially support whole tree export in the formats given below. This w
         --help        # Print this help message
         --quiet       # Run the program in quiet mode.
         --db-node-id  # Preserve DB node names in export
-</code>
+</pre>
 
 === Full Documentation ===
 Full documentation is available at [[PhyloSoC:phyexport]]
@@ -174,7 +174,7 @@ Full documentation is available at [[PhyloSoC:phyexport]]
 The phyopt program will optimize trees in a PhyloDB database by computing transitive closure paths as well as the left and right index values for the nested set indexes.
 
 === Synopsis ===
-<code>
+<pre>
   USAGE: phyopt.pl -d 'DBI:mysql:database=biosql;host=localhost' 
                    -u UserName -p dbPass -t MyTree
 
@@ -198,7 +198,7 @@ The phyopt program will optimize trees in a PhyloDB database by computing transi
         --usage      # Show program usage
         --help       # Print short help message
         --man        # Open full program manual
-</code>
+</pre>
 
 === Full Documentation ===
 
@@ -216,7 +216,7 @@ Return a standard set of information for a given tree or for the entire database
 
 === Synopsis ===
 
-<code>
+<pre>
   Usage: phyreport.pl -o PhyloDbReport.txt
 
     REQUIRED ARGUMENTS:
@@ -240,7 +240,7 @@ Return a standard set of information for a given tree or for the entire database
         --usage       # Show program usage
         --help        # Print short help message
         --man         # Open full program manual
-</code>
+</pre>
 
 === Full Documentation ===
 Full documentation is available at [[PhyloSoC:phyreport]]
@@ -274,7 +274,7 @@ PhyMod -d dbName -u dbUserName -x CutNodeID -v DestNodeID [-h dbHost]
 
 === Synopsis ===
 
-<code>
+<pre>
   Usage: phymod.pl
 
     REQUIRED ARGUMENTS:
@@ -296,7 +296,7 @@ PhyMod -d dbName -u dbUserName -x CutNodeID -v DestNodeID [-h dbHost]
         --usage      # Show program usage
         --help       # Print short help message
         --man        # Open full program manual
-</code>
+</pre>
 
 === Full Documentation ===
 Full documentation is available at: [[PhyloSoC:phymod]]
